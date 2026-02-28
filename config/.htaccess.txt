@@ -1,0 +1,6 @@
+# Interdire tout accès au dossier de configuration
+Order deny,allow
+Deny from all
+
+# Si quelqu'un essaie de forcer, on lui renvoie un message cryptique
+ErrorDocument 403 "ACCÈS REFUSÉ : La volonté du Fondateur fait loi."

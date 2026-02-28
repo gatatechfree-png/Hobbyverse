@@ -1,0 +1,11 @@
+# Désactiver l'exécution de scripts dans le dossier de stockage
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+# Limiter le téléchargement à certains types de fichiers uniquement
+Order Allow,Deny
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|zip|rar|mp4|mp3)$">
+    Allow from all
+</FilesMatch>

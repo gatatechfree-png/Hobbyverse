@@ -1,0 +1,21 @@
+# Empêcher de lister le contenu des dossiers (plus de "Index of /")
+Options -Indexes
+
+# Masquer la signature du serveur
+ServerSignature Off
+
+# Protection contre le vol de bande passante (Hotlinking images)
+RewriteEngine on
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?tonsite.com [NC]
+RewriteRule \.(jpg|jpeg|png|gif)$ - [F]
+
+# Sécurité des fichiers sensibles
+<FilesMatch "(\.(bak|config|sql|ini|log|sh|inc|swp|dist)|~)$">
+    Order allow,deny
+    Deny from all
+    Satisfy All
+</FilesMatch>
+
+# Forcer l'UTF-8 pour éviter les bugs d'affichage
+AddDefaultCharset UTF-8
